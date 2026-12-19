@@ -1,0 +1,124 @@
+/*
+  Global theme: inspired by Nepal.
+  Crimson and blue from the national flag, warm lokta-paper backgrounds,
+  marigold accents, and a dhaka-weave pattern around the app.
+  Every colour is a variable, so the dark theme only has to swap values.
+*/
+:root {
+  /* Nepal flag colours */
+  --crimson: #dc143c;
+  --crimson-dark: #b00f30;
+  --blue: #003893;
+  --marigold: #e9a21b;
+
+  /* Surfaces and text (light mode) */
+  --bg: #fbf6ee;            /* lokta paper */
+  --surface: #ffffff;
+  --text: #6a6170;
+  --text-h: #1f1a26;
+  --border: #ecdfcf;
+
+  /* Roles used by the components */
+  --accent: var(--crimson);
+  --accent-bg: rgba(220, 20, 60, 0.08);
+  --accent-border: rgba(220, 20, 60, 0.45);
+  --secondary: var(--blue);
+  --secondary-bg: rgba(0, 56, 147, 0.07);
+  --code-bg: #f5ede2;
+  --mountain-far: #c9d6ec;
+  --mountain-near: #9fb4d8;
+  --snow: #ffffff;
+  --pattern-opacity: 0.1;
+  --shadow: 0 10px 30px -12px rgba(80, 30, 20, 0.25);
+
+  --sans: 'Mukta', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: 'Mukta', system-ui, 'Segoe UI', Roboto, sans-serif;
+
+  font: 17px/150% var(--sans);
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
+}
+
+/* Dark mode: a Himalayan night sky */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --crimson: #ff4d6d;
+    --crimson-dark: #e23a5a;
+    --blue: #7aa2ff;
+    --marigold: #f5b942;
+
+    --bg: #10142a;
+    --surface: #171c35;
+    --text: #a6abc4;
+    --text-h: #f3eee6;
+    --border: #283056;
+
+    --accent-bg: rgba(255, 77, 109, 0.14);
+    --accent-border: rgba(255, 77, 109, 0.5);
+    --secondary-bg: rgba(122, 162, 255, 0.12);
+    --code-bg: #1e2444;
+    --mountain-far: #1f2850;
+    --mountain-near: #2a3566;
+    --snow: #dfe6ff;
+    --pattern-opacity: 0.08;
+    --shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
+  }
+}
+
+/* ---------- Base page styles ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0; /* the page colour comes from :root, so the pattern below can show through */
+}
+
+/*
+  Dhaka-weave pattern behind the app: a small SVG tile of diamonds and triangles
+  in crimson, blue and marigold, repeated. It sits on its own layer so its opacity
+  can be changed without affecting the page.
+*/
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: var(--pattern-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M24 4 L36 24 L24 44 L12 24 Z' fill='none' stroke='%23dc143c' stroke-width='3'/%3E%3Cpath d='M24 14 L30 24 L24 34 L18 24 Z' fill='%23003893'/%3E%3Cpath d='M0 0 L8 0 L0 8 Z M48 0 L40 0 L48 8 Z M0 48 L8 48 L0 40 Z M48 48 L40 48 L48 40 Z' fill='%23e9a21b'/%3E%3C/svg%3E");
+  background-size: 48px 48px;
+}
+
+h1,
+h2 {
+  font-family: var(--heading);
+  font-weight: 700;
+  color: var(--text-h);
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+/* Respect people who prefer less movement */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,481 @@
+/* ---------- Layout ---------- */
+
+.app {
+  max-width: 760px;
+  height: 100svh; /* svh: correct height on mobile browsers with toolbars */
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  border-inline: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+/* ---------- Header ---------- */
+
+.header-wrap {
+  background: var(--surface);
+  border-top: 4px solid var(--crimson);
+  border-bottom: 1px solid var(--border);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+}
+
+.logo {
+  font-size: 1.3rem;
+  line-height: 1.1;
+  letter-spacing: -0.3px;
+  color: var(--blue);
+}
+.logo span {
+  color: var(--crimson);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8rem;
+}
+
+.online {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-h);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums; /* digits don't jump around as the count changes */
+}
+.online-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+  animation: glow 2s ease-in-out infinite;
+}
+
+.status {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--code-bg);
+  white-space: nowrap;
+}
+.status-chatting { background: rgba(34, 197, 94, 0.15); color: #16a34a; }
+.status-waiting,
+.status-connecting,
+.status-reconnecting { background: rgba(233, 162, 27, 0.18); color: #b97a06; }
+.status-error { background: var(--accent-bg); color: var(--crimson); }
+
+/* ---------- Messages ---------- */
+
+.messages {
+  position: relative;
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.messages-center {
+  /* "safe" keeps the top visible (and scrollable) when the content is taller than the screen */
+  justify-content: safe center;
+  align-items: center;
+}
+
+.mountains {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 38%;
+  pointer-events: none;
+}
+
+.notice {
+  position: relative; /* stays above the mountains */
+  z-index: 1;
+  width: 100%;
+  max-width: 440px;
+  margin-bottom: 8%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.notice h2 { font-size: 1.45rem; line-height: 1.25; }
+
+.namaste {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--crimson);
+}
+
+.rules {
+  margin: 8px 0 0;
+  padding: 12px 16px 12px 32px;
+  text-align: left;
+  font-size: 0.85rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--marigold);
+  border-radius: 12px;
+}
+.rules li + li { margin-top: 4px; }
+.rules li::marker { color: var(--crimson); }
+
+.msg {
+  max-width: 75%;
+  padding: 8px 14px;
+  border-radius: 18px;
+  animation: pop-in 0.18s ease-out;
+}
+.msg p {
+  overflow-wrap: anywhere; /* long words/links wrap instead of overflowing */
+  white-space: pre-wrap;
+}
+.msg-author {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  margin-bottom: 1px;
+}
+
+/* Your messages: flag crimson */
+.msg-me {
+  align-self: flex-end;
+  background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+.msg-me .msg-author { color: rgba(255, 255, 255, 0.8); }
+
+/* Stranger's messages: white card with a flag-blue edge */
+.msg-stranger {
+  align-self: flex-start;
+  background: var(--surface);
+  color: var(--text-h);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--blue);
+  border-bottom-left-radius: 4px;
+}
+.msg-stranger .msg-author { color: var(--blue); }
+
+.msg-system {
+  align-self: center;
+  max-width: 90%;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--code-bg);
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+/* Three bouncing dots while the stranger types */
+.typing {
+  align-self: flex-start;
+  display: flex;
+  gap: 4px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+.typing span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--blue);
+  animation: bounce 1s ease-in-out infinite;
+}
+.typing span:nth-child(2) { animation-delay: 0.15s; background: var(--crimson); }
+.typing span:nth-child(3) { animation-delay: 0.3s; background: var(--marigold); }
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 4px;
+  border: 4px solid var(--border);
+  border-top-color: var(--crimson);
+  border-right-color: var(--blue);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+/* ---------- Chat box ---------- */
+
+.chatbox {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+.chatbox input {
+  flex: 1;
+  min-width: 0; /* lets the input shrink on small screens */
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text-h);
+  font: inherit;
+}
+.chatbox input:focus {
+  outline: 2px solid var(--accent-border);
+  outline-offset: -1px;
+}
+
+button {
+  padding: 10px 18px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-h);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.1s, filter 0.15s, background 0.15s;
+}
+button:hover:not(:disabled) { background: var(--code-bg); }
+button:active:not(:disabled) { transform: scale(0.96); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
+  border-color: transparent;
+  color: #fff;
+}
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
+  filter: brightness(1.08);
+}
+
+
+/* Big "Start chatting" / "New stranger" button in the middle */
+.btn-start {
+  align-self: center;
+  margin-top: 6px;
+  padding: 14px 36px;
+  font-size: 1.1rem;
+  box-shadow: 0 8px 20px -8px var(--crimson);
+}
+
+.btn-cancel {
+  align-self: center;
+  margin-top: 4px;
+}
+
+/* Spacing around the "New stranger" button after a chat */
+.new-chat {
+  display: flex;
+  justify-content: center;
+  padding: 12px 0 4px;
+}
+
+/* Esc button in the header */
+.btn-esc {
+  padding: 6px 14px;
+  border: 1.5px solid var(--crimson);
+  color: var(--crimson);
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+}
+.btn-esc:hover:not(:disabled) { background: var(--accent-bg); }
+
+/* ---------- "Are you sure?" popup ---------- */
+
+.escape-dialog {
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  max-width: min(400px, calc(100vw - 32px));
+}
+.escape-dialog::backdrop {
+  background: rgba(16, 20, 42, 0.45);
+  backdrop-filter: blur(3px);
+}
+.escape-dialog[open] { animation: pop-in 0.15s ease-out; }
+
+.escape-box {
+  padding: 22px 22px 16px;
+  background: var(--surface);
+  color: var(--text);
+  border-top: 5px solid var(--crimson);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+.escape-box h2 { font-size: 1.2rem; margin-bottom: 6px; }
+
+.escape-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.escape-hint {
+  margin-top: 12px;
+  font-size: 0.75rem;
+}
+kbd {
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  font: inherit;
+  font-size: 0.7rem;
+}
+
+/* ---------- Start form: username + gender ---------- */
+
+.start-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 6px;
+  padding: 16px;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.field-label {
+  padding: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-h);
+}
+.optional { font-weight: 400; color: var(--text); }
+
+.field input {
+  padding: 9px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text-h);
+  font: inherit;
+}
+.field input:focus {
+  outline: 2px solid var(--accent-border);
+  outline-offset: -1px;
+}
+
+.handle-preview {
+  font-size: 0.8rem;
+  margin-top: -4px;
+}
+
+/* Gender: radio buttons styled as pills (the real radios stay for keyboard + screen readers) */
+.gender-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.gender-options label {
+  position: relative;
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  user-select: none;
+}
+.gender-options input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.gender-options label.selected {
+  border-color: var(--crimson);
+  background: var(--accent-bg);
+  color: var(--crimson);
+  font-weight: 600;
+}
+.gender-options label:has(input:focus-visible) {
+  outline: 2px solid var(--accent-border);
+  outline-offset: 1px;
+}
+
+.start-form .btn-start { margin-top: 4px; }
+
+/* Handles like rc10_markie use a monospace-ish look so the number stands out */
+.handle {
+  font-weight: 700;
+  color: var(--blue);
+  word-break: break-all;
+}
+
+.small { font-size: 0.8rem; }
+
+/* ---------- Gender badge ---------- */
+
+.gender-badge {
+  display: inline-block;
+  padding: 1px 9px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.gender-male { background: rgba(37, 99, 235, 0.12); color: #2563eb; }
+.gender-female { background: rgba(219, 39, 119, 0.12); color: #db2777; }
+.gender-other { background: rgba(233, 162, 27, 0.18); color: #b97a06; }
+
+/* ---------- "You're now chatting with…" card ---------- */
+
+.match-card {
+  align-self: center;
+  margin: 4px 0 8px;
+  padding: 12px 20px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--crimson);
+  border-radius: 14px;
+  font-size: 0.85rem;
+}
+.match-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 2px 0;
+  font-size: 1.15rem;
+}
+
+/* ---------- Animations ---------- */
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes bounce { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-5px); } }
+@keyframes pop-in { from { opacity: 0; transform: translateY(6px) scale(0.98); } }
+@keyframes glow { 50% { box-shadow: 0 0 0 5px rgba(34, 197, 94, 0.1); } }
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 480px) {
+  .header-right .status { display: none; } /* the online count matters more on phones */
+    .btn-esc { padding: 5px 12px; }
+}
