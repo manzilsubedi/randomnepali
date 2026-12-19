@@ -477,5 +477,13 @@ kbd {
 
 @media (max-width: 480px) {
   .header-right .status { display: none; } /* the online count matters more on phones */
-    .btn-esc { padding: 5px 12px; }
+  .btn-esc { padding: 5px 12px; }
+
+  /*
+    Leave room under the message box on phones, so the "Powered by Netlify" badge
+    (fixed in the bottom corner) and the iPhone home bar don't cover the Send button.
+  */
+  .chatbox {
+    padding-bottom: calc(56px + env(safe-area-inset-bottom));
+  }
 }
