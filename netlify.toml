@@ -1,0 +1,13 @@
+# Netlify settings for this repository (the React client on its own).
+# The hub address comes from .env.production (https://randomchat.msubedi.com.np/hubs/chat).
+# To point at a different server, set VITE_HUB_URL in Netlify (Environment variables) and redeploy.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Send every path to index.html, so client-side routes work if you add them later.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
