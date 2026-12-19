@@ -480,10 +480,34 @@ kbd {
   .btn-esc { padding: 5px 12px; }
 
   /*
-    Leave room under the message box on phones, so the "Powered by Netlify" badge
-    (fixed in the bottom corner) and the iPhone home bar don't cover the Send button.
+    On mobile, use normal padding with safe-area support for gesture bars.
+    The Netlify badge is hidden below on mobile view so extra clearance is not needed.
   */
   .chatbox {
-    padding-bottom: calc(56px + env(safe-area-inset-bottom));
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+}
+
+/*
+  Netlify HUD / "Powered by Netlify" badge handling:
+  On mobile devices and narrow screens (<= 768px), the chat UI spans full width,
+  causing the fixed bottom-right Netlify badge to overlap the chatbox and Send button.
+  We hide the injected iframe on mobile views so chat is completely unobstructed.
+
+  (Note: To display the badge at the top instead of hiding it, you can replace
+  display: none !important with:
+    top: 8px !important;
+    bottom: auto !important;
+    right: 8px !important;
+  However, on phones this would overlap the Header Esc button and online count.)
+*/
+@media (max-width: 768px) {
+  #nl-badge-frame,
+  #nl-hud-frame,
+  iframe[title*="Netlify"],
+  iframe[id^="nl-"] {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
   }
 }
